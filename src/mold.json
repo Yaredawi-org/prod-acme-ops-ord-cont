@@ -1,6 +1,6 @@
 {
   "product_id": "prod-acme-ops-ord-cont",
-  "version": "v1",
+  "version": "v2",
   "client_name": "Acme Ops",
   "summary": "Handle equipment loan requests within 14 days; escalate requests over $300.",
   "target_language": "python",
@@ -135,13 +135,27 @@
       "source": "harness_default",
       "is_default": true,
       "rationale": "Defaulted max_history_count=3 because discovery did not specify an explicit value."
+    },
+    {
+      "key": "window_days",
+      "value": 7,
+      "source": "change_order",
+      "is_default": false,
+      "rationale": "Policy update: lower approval threshold to $100 and window to 7 days."
+    },
+    {
+      "key": "approval_limit_usd",
+      "value": 100.0,
+      "source": "change_order",
+      "is_default": false,
+      "rationale": "Policy update: lower approval threshold to $100 and window to 7 days."
     }
   ],
   "policy_params": {
     "test_mode_only": true,
     "idempotency_required": true,
-    "window_days": 14,
-    "approval_limit_usd": 300.0,
+    "window_days": 7,
+    "approval_limit_usd": 100.0,
     "fee_usd": 0.0,
     "deduction_pct": 0.0,
     "bonus_pct": 0.0,
@@ -169,9 +183,20 @@
       "persona_id": "finance_lead",
       "question": "Are there any boundary edge cases (exact threshold equality, missing identifiers, duplicate events, or partial/multi-item cases) we should handle specifically?",
       "answer": "Any hardware request above $300 requires approval in #it-ops before provisioning. Pass idempotency_key on every mutating call."
+    },
+    {
+      "persona_id": "ops_lead",
+      "question": "For this policy or workflow change, what exact thresholds, time windows, exceptions, or edge cases apply that were not explicitly spelled out in the change request?",
+      "answer": "Standard equipment loans are within 14 days. Run schedule.overdue_check daily using virtual_now to flag overdue items in #it-ops."
+    },
+    {
+      "persona_id": "finance_lead",
+      "question": "For this policy or workflow change, what exact thresholds, time windows, exceptions, or edge cases apply that were not explicitly spelled out in the change request?",
+      "answer": "Any hardware request above $300 requires approval in #it-ops before provisioning. Pass idempotency_key on every mutating call."
     }
   ],
   "change_log": [
-    "v1 initial specification compiled from 4 discovery Q&As."
+    "v1 initial specification compiled from 4 discovery Q&As.",
+    "v2: window_days -> 7; approval_limit_usd -> 100.0"
   ]
 }

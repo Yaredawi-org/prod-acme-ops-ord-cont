@@ -77,10 +77,22 @@
       "github_issue_number": 7,
       "title": "[v1] Implement new_product: Handle equipment loan requests within 14 days; escalate",
       "body": "Order `ord-contract-78d781-1` (Run `run-contract-78d781`):\n\nHandle equipment loan requests within 14 days; escalate requests over $300.\n\nFeedback: Initial build",
-      "status": "open",
+      "status": "closed",
       "labels": [
         "new_product",
         "v1"
+      ],
+      "closed_by_commit": "f7811a4077461fe9d2a076aa92a53d69779f94e7"
+    },
+    {
+      "id": 8,
+      "github_issue_number": 8,
+      "title": "[v2] Implement change: Policy update: lower approval threshold to $100 and win",
+      "body": "Order `ord-contract-78d781-2` (Run `run-contract-78d781`):\n\nPolicy update: lower approval threshold to $100 and window to 7 days.\n\nFeedback: Initial build",
+      "status": "open",
+      "labels": [
+        "change",
+        "v2"
       ]
     }
   ]
