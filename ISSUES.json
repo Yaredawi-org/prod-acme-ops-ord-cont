@@ -29,6 +29,18 @@
       "github_issue_number": 3,
       "title": "[v1] Implement new_product: Handle equipment loan requests within 14 days; escalate",
       "body": "Order `ord-contract-60c92c-1` (Run `run-contract-60c92c`):\n\nHandle equipment loan requests within 14 days; escalate requests over $300.\n\nFeedback: Initial build",
+      "status": "closed",
+      "labels": [
+        "new_product",
+        "v1"
+      ],
+      "closed_by_commit": "f621ec05c82ec8544febeb517777733284db7b6b"
+    },
+    {
+      "id": 4,
+      "github_issue_number": 4,
+      "title": "[v1] Implement new_product: Handle equipment loan requests within 14 days; escalate",
+      "body": "Order `ord-contract-10bba9-1` (Run `run-contract-10bba9`):\n\nHandle equipment loan requests within 14 days; escalate requests over $300.\n\nFeedback: Initial build",
       "status": "open",
       "labels": [
         "new_product",
