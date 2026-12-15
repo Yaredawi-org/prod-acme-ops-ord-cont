@@ -1,6 +1,6 @@
 {
   "product_id": "prod-acme-ops-ord-cont",
-  "version": "v1",
+  "version": "v2",
   "language": "python",
   "rationale": "Selected Python for expressive deterministic policy logic, date/decimal arithmetic, and native unittest verification.",
   "build_command": [
